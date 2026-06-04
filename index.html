@@ -388,20 +388,19 @@
 
 <script>
     // Itinerary data with REAL image placeholders (using high-quality Unsplash & travel images)
-    const itinerary = [
-        { time: "07:00 AM", title: "Breakfast at Hotel", desc: "Started the day with a hearty Filipino breakfast: tocino, garlic rice, eggs, and fresh mango juice. Energy loaded for adventure!", category: ["food", "experience"], image: "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=800&h=500&fit=crop" },
-        { time: "08:30 AM", title: "Transfer to Pier (Tagbilaran)", desc: "Smooth van transfer to Tagbilaran port. Our guide shared fun facts about Bohol. Comfortable and air-conditioned ride.", category: ["transport"], image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=800&h=500&fit=crop" },
-        { time: "09:30 AM", title: "Start Bohol Countryside Tour", desc: "Began the iconic countryside loop. First stop — Baclayon Church, one of the oldest stone churches in the Philippines.", category: ["places", "experience"], image: "https://images.unsplash.com/photo-1625509463651-8c9c4f07eaa9?w=800&h=500&fit=crop" },
-        { time: "10:45 AM", title: "Baclayon Church Museum", desc: "Visited the centuries-old church and museum. Ancient relics, stone architecture, and a glimpse of Bohol's religious history.", category: ["places"], image: "https://live.staticflickr.com/65535/52703936565_3d8ee7516a_b.jpg" },
-        { time: "12:00 PM", title: "Loboc Floating Restaurant", desc: "Lunch on a floating barge along Loboc River. Buffet of seafood, lechon, and local desserts while listening to live acoustic music.", category: ["food", "experience", "places"], image: "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&h=500&fit=crop" },
-        { time: "01:30 PM", title: "Bilar Man-Made Forest", desc: "Walked through a mystical forest of mahogany trees. Perfect photo spot — towering trees create a green tunnel effect.", category: ["places"], image: "https://images.unsplash.com/photo-1542401886-65d6c61db217?w=800&h=500&fit=crop" },
-        { time: "02:30 PM", title: "Tarsier Conservation Center", desc: "Saw the world's smallest primates up close! These cute creatures are shy but mesmerizing. Learned about preservation efforts.", category: ["places", "experience"], image: "https://images.unsplash.com/photo-1575552850147-421b6a356e64?w=800&h=500&fit=crop" },
-        { time: "03:45 PM", title: "Chocolate Hills", desc: "The famous geological wonder! Over 1,200 hills turning brown in summer. Viewed from the panoramic platform — breathtaking.", category: ["places"], image: "https://images.unsplash.com/photo-1625509463651-8c9c4f07eaa9?w=800&h=500&fit=crop" },
-        { time: "05:00 PM", title: "Aproniana Pasalubong Center", desc: "Bought souvenirs: peanut kisses, calamay, dried mangoes, and local crafts. Tasted free samples!", category: ["souvenir", "food"], image: "https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=800&h=500&fit=crop" },
-        { time: "06:30 PM", title: "Travel Back to Cebu", desc: "Evening ferry ride back to Cebu. Rest and sunset views over the sea. Smooth sailing with OceanJet.", category: ["transport"], image: "https://images.unsplash.com/photo-1534759846116-5799c33ce22a?w=800&h=500&fit=crop" },
-        { time: "08:30 PM", title: "Back to Hotel in Cebu", desc: "Arrived at the hotel, tired but happy. Reflecting on a day full of chocolate hills, tarsiers, and floating feast.", category: ["experience"], image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=500&fit=crop" }
+  const itinerary = [
+        { time: "07:00 AM", title: "Breakfast at Hotel", desc: "Started the day with a hearty Filipino breakfast: tocino, garlic rice, eggs, and fresh mango juice. Energy loaded for adventure!", category: ["food", "experience"]},
+        { time: "08:30 AM", title: "Transfer to Pier (Tagbilaran)", desc: "Smooth van transfer to Tagbilaran port. Our guide shared fun facts about Bohol. Comfortable and air-conditioned ride.", category: ["transport"] },
+        { time: "09:30 AM", title: "Start Bohol Countryside Tour", desc: "Began the iconic countryside loop. First stop — Baclayon Church, one of the oldest stone churches in the Philippines.", category: ["places", "experience"],},
+        { time: "10:45 AM", title: "Baclayon Church Museum", desc: "Visited the centuries-old church and museum. Ancient relics, stone architecture, and a glimpse of Bohol's religious history.", category: ["places"]  },
+        { time: "12:00 PM", title: "Loboc Floating Restaurant", desc: "Lunch on a floating barge along Loboc River. Buffet of seafood, lechon, and local desserts while listening to live acoustic music.", category: ["food", "experience", "places"], },
+        { time: "01:30 PM", title: "Bilar Man-Made Forest", desc: "Walked through a mystical forest of mahogany trees. Perfect photo spot — towering trees create a green tunnel effect.", category: ["places"], },
+        { time: "02:30 PM", title: "Tarsier Conservation Center", desc: "Saw the world's smallest primates up close! These cute creatures are shy but mesmerizing. Learned about preservation efforts.", category: ["places", "experience"]},
+        { time: "03:45 PM", title: "Chocolate Hills", desc: "The famous geological wonder! Over 1,200 hills turning brown in summer. Viewed from the panoramic platform — breathtaking.", category: ["places"],  },
+        { time: "05:00 PM", title: "Aproniana Pasalubong Center", desc: "Bought souvenirs: peanut kisses, calamay, dried mangoes, and local crafts. Tasted free samples!", category: ["souvenir", "food"]},
+        { time: "06:30 PM", title: "Travel Back to Cebu", desc: "Evening ferry ride back to Cebu. Rest and sunset views over the sea. Smooth sailing with OceanJet.", category: ["transport"] },
+        { time: "08:30 PM", title: "Back to Hotel in Cebu", desc: "Arrived at the hotel, tired but happy. Reflecting on a day full of chocolate hills, tarsiers, and floating feast.", category: ["experience"] }
     ];
-
     // Extra experiences with REAL images
     const extraExperiences = [
         { title: "Loboc River Buffet Feast", category: "food", desc: "Fresh grilled pork, seafood, and the famous 'budbud kabog' (wild rice cake). Singing on the boat made it magical!", image: "https://wetravelphilippines.com/wp-content/uploads/2023/09/loboc-river-cruise-buffet.jpg" },
