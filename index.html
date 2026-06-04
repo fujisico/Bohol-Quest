@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Bohol Treats | My Bohol Adventure Diary - Real Photos</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fef9f0 0%, #fff7ed 100%);
+            color: #2c3e2f;
+            line-height: 1.5;
+        }
+
+        @keyframes fadeSlideUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header */
+        .hero {
+            background: linear-gradient(115deg, #1e3a3f 0%, #2c5a4a 100%);
+            color: white;
+            padding: 60px 0 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "🌴";
+            font-size: 200px;
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            animation: fadeSlideUp 0.6s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 600px;
+            animation: fadeSlideUp 0.6s ease 0.1s backwards;
+        }
+
+        /* category filter bar */
+        .category-bar {
+            background: white;
+            border-radius: 60px;
+            padding: 12px 20px;
+            margin: -30px auto 40px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+        }
+
+        .cat-btn {
+            padding: 10px 24px;
+            border-radius: 40px;
+            border: none;
+            background: #f0ede8;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            color: #2c3e2f;
+        }
+
+        .cat-btn i {
+            font-size: 1rem;
+        }
+
+        .cat-btn:hover {
+            transform: translateY(-3px);
+            background: #e6d9cc;
+        }
+
+        .cat-btn.active {
+            background: #d97a2b;
+            color: white;
+            box-shadow: 0 5px 15px rgba(217,122,43,0.3);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 40px 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #1e3a3f;
+        }
+
+        /* timeline */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 20px;
+            bottom: 20px;
+            width: 3px;
+            background: linear-gradient(to bottom, #d97a2b, #e0b07a);
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            background: white;
+            border-radius: 24px;
+            padding: 20px 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            cursor: pointer;
+            border-left: 5px solid #d97a2b;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(8px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+        }
+
+        .timeline-icon {
+            position: absolute;
+            left: -38px;
+            top: 22px;
+            width: 36px;
+            height: 36px;
+            background: #d97a2b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .timeline-time {
+            font-weight: 700;
+            color: #d97a2b;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .timeline-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #1e3a3f;
+        }
+
+        .badge-cat {
+            display: inline-block;
+            background: #f0ede8;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-top: 12px;
+            margin-right: 8px;
+        }
+
+        /* grid cards with real images */
+        .grid-view {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 28px;
+            margin: 40px 0;
+        }
+
+        .exp-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+        }
+
+        .exp-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.12);
+        }
+
+        .exp-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .exp-category {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+        }
+
+        .exp-content {
+            padding: 20px;
+        }
+
+        .exp-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        /* modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 550px;
+            width: 90%;
+            border-radius: 48px;
+            padding: 32px;
+            animation: fadeSlideUp 0.3s;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 28px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            background: white;
+            border-radius: 40px;
+            padding: 25px;
+            margin: 40px 0;
+            text-align: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat-item {
+            flex: 1;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #d97a2b;
+        }
+
+        footer {
+            background: #1e2a2c;
+            color: #e4dfd3;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+            border-radius: 32px 32px 0 0;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="container">
+        <h1><i class="fas fa-map-marked-alt"></i> Bohol Quest Tours</h1>
+        <p>Breakfast at hotel → Countryside tour → Floating restaurant → Tarsiers → Chocolate Hills → Pasalubong shopping → Back to Cebu ✨</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="category-bar" id="categoryFilter">
+        <button class="cat-btn active" data-filter="all"><i class="fas fa-globe"></i> All</button>
+        <button class="cat-btn" data-filter="food"><i class="fas fa-utensils"></i> Food</button>
+        <button class="cat-btn" data-filter="souvenir"><i class="fas fa-gift"></i> Souvenir</button>
+        <button class="cat-btn" data-filter="places"><i class="fas fa-landmark"></i> Places</button>
+        <button class="cat-btn" data-filter="transport"><i class="fas fa-bus"></i> Transport</button>
+        <button class="cat-btn" data-filter="experience"><i class="fas fa-camera"></i> Experiences</button>
+    </div>
+</div>
+
+<div class="container">
+    <div class="stats">
+        <div class="stat-item"><div class="stat-number">8+</div><div>Destinations</div></div>
+        <div class="stat-item"><div class="stat-number">🍽️</div><div>Local Flavors</div></div>
+        <div class="stat-item"><div class="stat-number">🚐</div><div>Comfort Trips</div></div>
+        <div class="stat-item"><div class="stat-number">🐾</div><div>Tarsier Sighting</div></div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="section-title">
+        <i class="fas fa-list-ul" style="color:#d97a2b;"></i> 
+        <span>Complete Bohol Itinerary</span>
+    </div>
+    <div id="timelineContainer" class="timeline"></div>
+</div>
+
+<div class="container">
+    <div class="section-title">
+        <i class="fas fa-th-large" style="color:#d97a2b;"></i>
+        <span>Experiences by Category</span>
+    </div>
+    <div id="cardsContainer" class="grid-view"></div>
+</div>
+
+<footer>
+    <div class="container">
+        <div style="text-align: center;">
+            <p><i class="fas fa-heart" style="color:#d97a2b;"></i> Bohol Treats — Unforgettable memories from the countryside to the sea</p>
+            <p style="margin-top: 16px;">📞 (38) 427-1502 | ✉ tours@boholtreats.com</p>
+        </div>
+    </div>
+</footer>
+
+<div id="detailModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <i class="fas fa-umbrella-beach" style="font-size: 48px; color:#d97a2b; margin-bottom: 12px;"></i>
+        <h3 id="modalTitle">Experience Detail</h3>
+        <p id="modalDesc" style="margin: 15px 0;"></p>
+        <div id="modalMeta"></div>
+        <button id="modalCloseBtn" style="margin-top: 20px; background:#d97a2b; padding:10px 24px; border-radius:40px; border:none; color:white; cursor:pointer;">Close</button>
+    </div>
+</div>
+
+<script>
+    // Itinerary data with REAL image placeholders (using high-quality Unsplash & travel images)
+    const itinerary = [
+        { time: "07:00 AM", title: "Breakfast at Hotel", desc: "Started the day with a hearty Filipino breakfast: tocino, garlic rice, eggs, and fresh mango juice. Energy loaded for adventure!", category: ["food", "experience"], image: "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=800&h=500&fit=crop" },
+        { time: "08:30 AM", title: "Transfer to Pier (Tagbilaran)", desc: "Smooth van transfer to Tagbilaran port. Our guide shared fun facts about Bohol. Comfortable and air-conditioned ride.", category: ["transport"], image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=800&h=500&fit=crop" },
+        { time: "09:30 AM", title: "Start Bohol Countryside Tour", desc: "Began the iconic countryside loop. First stop — Baclayon Church, one of the oldest stone churches in the Philippines.", category: ["places", "experience"], image: "https://images.unsplash.com/photo-1625509463651-8c9c4f07eaa9?w=800&h=500&fit=crop" },
+        { time: "10:45 AM", title: "Baclayon Church Museum", desc: "Visited the centuries-old church and museum. Ancient relics, stone architecture, and a glimpse of Bohol's religious history.", category: ["places"], image: "https://live.staticflickr.com/65535/52703936565_3d8ee7516a_b.jpg" },
+        { time: "12:00 PM", title: "Loboc Floating Restaurant", desc: "Lunch on a floating barge along Loboc River. Buffet of seafood, lechon, and local desserts while listening to live acoustic music.", category: ["food", "experience", "places"], image: "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&h=500&fit=crop" },
+        { time: "01:30 PM", title: "Bilar Man-Made Forest", desc: "Walked through a mystical forest of mahogany trees. Perfect photo spot — towering trees create a green tunnel effect.", category: ["places"], image: "https://images.unsplash.com/photo-1542401886-65d6c61db217?w=800&h=500&fit=crop" },
+        { time: "02:30 PM", title: "Tarsier Conservation Center", desc: "Saw the world's smallest primates up close! These cute creatures are shy but mesmerizing. Learned about preservation efforts.", category: ["places", "experience"], image: "https://images.unsplash.com/photo-1575552850147-421b6a356e64?w=800&h=500&fit=crop" },
+        { time: "03:45 PM", title: "Chocolate Hills", desc: "The famous geological wonder! Over 1,200 hills turning brown in summer. Viewed from the panoramic platform — breathtaking.", category: ["places"], image: "https://images.unsplash.com/photo-1625509463651-8c9c4f07eaa9?w=800&h=500&fit=crop" },
+        { time: "05:00 PM", title: "Aproniana Pasalubong Center", desc: "Bought souvenirs: peanut kisses, calamay, dried mangoes, and local crafts. Tasted free samples!", category: ["souvenir", "food"], image: "https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=800&h=500&fit=crop" },
+        { time: "06:30 PM", title: "Travel Back to Cebu", desc: "Evening ferry ride back to Cebu. Rest and sunset views over the sea. Smooth sailing with OceanJet.", category: ["transport"], image: "https://images.unsplash.com/photo-1534759846116-5799c33ce22a?w=800&h=500&fit=crop" },
+        { time: "08:30 PM", title: "Back to Hotel in Cebu", desc: "Arrived at the hotel, tired but happy. Reflecting on a day full of chocolate hills, tarsiers, and floating feast.", category: ["experience"], image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=500&fit=crop" }
+    ];
+
+    // Extra experiences with REAL images
+    const extraExperiences = [
+        { title: "Loboc River Buffet Feast", category: "food", desc: "Fresh grilled pork, seafood, and the famous 'budbud kabog' (wild rice cake). Singing on the boat made it magical!", image: "https://wetravelphilippines.com/wp-content/uploads/2023/09/loboc-river-cruise-buffet.jpg" },
+        { title: "Peanut Kisses & Calamay", category: "souvenir", desc: "Bought local delicacies from Aproniana. Peanut kisses are a must — sweet and crumbly. Calamay is sticky rice treat in a jar.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStX0QSNruPOFuk4At-FoBdz4HLGFyhIAD6pg&s" },
+        { title: "Baclayon Church Heritage", category: "places", desc: "One of the oldest Jesuit churches. The bell tower and coral stone walls felt like stepping into 1727.", image: "https://baclayon.bohol.gov.ph/wp-content/uploads/2019/11/DSC0968-1024x680.jpg" },
+        { title: "Bilar Man-Made Forest Walk", category: "places", desc: "Cool shade, fresh air, and endless trees. A perfect break between historic sites.", image: "https://www.thepoortraveler.net/wp-content/uploads/2011/01/Bohol-Forest.jpg" },
+        { title: "Tarsier Close Encounter", category: "experience", desc: "They rotate their heads 180°! No flash photography, but we got amazing memories.", image: "https://gossamerwing.wordpress.com/wp-content/uploads/2012/09/450px-tarsier_hugs_mossy_branch.jpg?w=584" },
+        { title: "Chocolate Hills View Deck", category: "places", desc: "Climbed 214 steps — the view made it worth every stair. The hills look like giant Hershey's kisses.", image: "https://files01.pna.gov.ph/ograph/2018/10/08/chocoview.jpg" },
+        { title: "Van Transfer & Ferry", category: "transport", desc: "Private modern van with AC. Ferry ride offered stunning sunset views. Tour guide was super knowledgeable.", image: "https://www.pelago.com/img/products/PH-Philippines/private-transfer-cebu-ferry-terminal-to-mactan-cebu-international-airport-ceb-or-downtown-cebu-vice-versa-philippines/c8edf82d-fb72-4e52-a95c-e97a721c1ede_private-transfer-cebu-ferry-terminal-to-mactan-cebu-international-airport-ceb-or-downtown-cebu-vice-versa-philippines.jpg" },
+        { title: "Hotel Breakfast Spread", category: "food", desc: "Garlic rice, longganisa, fresh mango, and danggit (dried fish). Real Pinoy breakfast fuel.", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoKCXC0O40WOdPlFU5O8IkcihHPyhxDtw7vw&s" }
+    ];
+
+    const highlightItems = [
+        { title: "Loboc Floating Restaurant", category: "places", desc: "Buffet lunch while cruising Loboc River. Live band and stunning greenery. A must-do experience!", image: "https://media-cdn.tripadvisor.com/media/photo-s/02/fc/15/61/loboc-riverwatch-floating.jpg" },
+        { title: "Tarsier Sanctuary", category: "places", desc: "Meet the tiny primate — big eyes, tiny body, huge charm. Conservation center protects these endangered animals.", image: "https://gossamerwing.wordpress.com/wp-content/uploads/2012/09/450px-tarsier_hugs_mossy_branch.jpg?w=584" },
+        { title: "Aproniana Souvenir Shop", category: "souvenir", desc: "Best place for pasalubong: dried mangoes, keychains, and handicrafts.", image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/23/7b/ee/49/caption.jpg?w=1200&h=-1&s=1" }
+    ];
+
+    function renderTimeline(filter = "all") {
+        const container = document.getElementById("timelineContainer");
+        if (!container) return;
+        let filtered = itinerary;
+        if (filter !== "all") {
+            filtered = itinerary.filter(item => item.category.includes(filter));
+        }
+        container.innerHTML = "";
+        filtered.forEach((item, idx) => {
+            const timelineDiv = document.createElement("div");
+            timelineDiv.className = "timeline-item";
+            let iconHtml = "<i class='fas fa-map-pin'></i>";
+            if (item.category.includes("food")) iconHtml = "<i class='fas fa-utensils'></i>";
+            else if (item.category.includes("souvenir")) iconHtml = "<i class='fas fa-gift'></i>";
+            else if (item.category.includes("places")) iconHtml = "<i class='fas fa-mountain'></i>";
+            else if (item.category.includes("transport")) iconHtml = "<i class='fas fa-bus'></i>";
+            else iconHtml = "<i class='fas fa-star'></i>";
+            
+            timelineDiv.innerHTML = `
+                <div class="timeline-icon">${iconHtml}</div>
+                <div class="timeline-time">${item.time}</div>
+                <div class="timeline-title">${item.title}</div>
+                <div class="timeline-desc">${item.desc}</div>
+                <div style="margin-top: 10px;">
+                    ${item.category.map(cat => `<span class="badge-cat"><i class="fas fa-tag"></i> ${cat}</span>`).join('')}
+                </div>
+            `;
+            timelineDiv.addEventListener("click", () => {
+                openModal(item.title, item.desc + `<br><br><strong>Time:</strong> ${item.time}<br><strong>Categories:</strong> ${item.category.join(", ")}`, item.image);
+            });
+            container.appendChild(timelineDiv);
+        });
+    }
+
+    function renderCards(filter = "all") {
+        const container = document.getElementById("cardsContainer");
+        if (!container) return;
+        let items = [...extraExperiences, ...highlightItems];
+        if (filter !== "all") {
+            items = items.filter(item => item.category === filter);
+        }
+        container.innerHTML = "";
+        items.forEach(exp => {
+            const card = document.createElement("div");
+            card.className = "exp-card";
+            card.innerHTML = `
+                <div class="exp-img" style="background-image: url('${exp.image}'); background-size: cover; background-position: center;"></div>
+                <div class="exp-content">
+                    <div class="exp-title">${exp.title}</div>
+                    <p style="color: #5a6b5e; margin: 8px 0;">${exp.desc.substring(0, 95)}...</p>
+                    <div class="badge-cat"><i class="fas fa-layer-group"></i> ${exp.category}</div>
+                </div>
+            `;
+            card.addEventListener("click", () => {
+                openModal(exp.title, exp.desc + `<br><br><strong>Category:</strong> ${exp.category}<br><i class="fas fa-heart"></i> Part of Bohol Treats adventure`, exp.image);
+            });
+            container.appendChild(card);
+        });
+    }
+
+    function openModal(title, details, imageUrl) {
+        const modal = document.getElementById("detailModal");
+        document.getElementById("modalTitle").innerHTML = title;
+        let imageHtml = imageUrl ? `<div style="margin: 15px 0; border-radius: 24px; overflow: hidden;"><img src="${imageUrl}" style="width:100%; max-height:250px; object-fit:cover; border-radius: 20px;"></div>` : '';
+        document.getElementById("modalDesc").innerHTML = imageHtml + details;
+        modal.style.display = "flex";
+    }
+
+    function closeModal() {
+        document.getElementById("detailModal").style.display = "none";
+    }
+    document.querySelector(".close-modal")?.addEventListener("click", closeModal);
+    document.getElementById("modalCloseBtn")?.addEventListener("click", closeModal);
+    window.addEventListener("click", (e) => {
+        const modal = document.getElementById("detailModal");
+        if (e.target === modal) closeModal();
+    });
+
+    let currentFilter = "all";
+    function setFilter(filter) {
+        currentFilter = filter;
+        renderTimeline(filter);
+        renderCards(filter);
+        document.querySelectorAll(".cat-btn").forEach(btn => {
+            if (btn.getAttribute("data-filter") === filter) btn.classList.add("active");
+            else btn.classList.remove("active");
+        });
+    }
+
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => setFilter(btn.getAttribute("data-filter")));
+    });
+
+    renderTimeline("all");
+    renderCards("all");
+</script>
+</body>
+</html>
